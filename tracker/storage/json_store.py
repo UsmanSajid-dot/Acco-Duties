@@ -59,3 +59,12 @@ class JsonStore:
             self.save()
             return True
         return False
+
+    def update(self, table, record_id, record):
+        """Replace an existing record and save. Returns False if it doesn't exist."""
+        key = str(record_id)
+        if key not in self.data.get(table, {}):
+            return False
+        self.data[table][key] = record
+        self.save()
+        return True

@@ -98,8 +98,28 @@ def run_residents_selected(services):
             except ValidationError as e:
                 print(f"Error: {e}")
         elif choice == "3":
-            print("Editing a Resident")
-            # Add logic for this option
+            print_residents(services)
+            try:
+                resident_id = int(input("\nEnter the ID of the resident to edit: ").strip())
+            except ValueError:
+                print("Please enter a number.")
+                continue
+
+            resident = services.resident.get_resident_by_id(resident_id)
+            if resident is None:
+                print(f"No resident found with ID {resident_id}.")
+                continue
+
+            print("Press Enter to keep the current value.")
+            new_name = input(f"Name [{resident.name}]: ")
+            new_email = input(f"Email [{resident.email}]: ")
+            new_phone = input(f"Phone [{resident.phone}]: ")
+
+            try:
+                updated = services.resident.update_resident(resident_id, new_name, new_email, new_phone)
+                print(f"Updated {updated.name} (ID {updated.resident_id}).")
+            except ValidationError as e:
+                print(f"Error: {e}")
         elif choice == "4":
             print("Deleting a Resident")
             # Add logic for this option

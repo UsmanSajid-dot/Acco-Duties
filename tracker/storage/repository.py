@@ -33,4 +33,13 @@ class Repository:
         """Delete a single stored record."""
         return self.store.delete(self.table, record_id)
 
-    
+    def update(self, model):
+        """Update an existing model in the store."""
+        record = model.to_dict()
+        pk = f"{self.table}_id"
+        if not hasattr(model, pk):
+            raise ValueError(f"Model must have {pk} set for update.")
+        record_id = getattr(model, pk)
+        self.store.data[self.table][str(record_id)] = record
+        self.store.save()
+        return model
