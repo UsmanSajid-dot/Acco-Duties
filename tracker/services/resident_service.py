@@ -41,11 +41,7 @@ class ResidentService:
         return self.repository.list_all()
 
     def get_resident_by_id(self, resident_id):
-        residents = self.repository.list_all()
-        for resident in residents:
-            if resident.resident_id == resident_id:
-                return resident
-        return None
+        return self.repository.get(resident_id)
 
     def delete_resident(self, resident_id):
         resident = self.get_resident_by_id(resident_id)
