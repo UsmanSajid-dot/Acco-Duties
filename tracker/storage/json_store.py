@@ -32,7 +32,7 @@ class JsonStore:
         """Give the record a new ID, store it, save it, and return the ID."""
         new_id = self.next_id(table)
         record[f"{table}_id"] = new_id
-        self.data[table][str(new_id)] = record
+        self.data.setdefault(table, {})[str(new_id)] = record
         self.save()
         return new_id
 
