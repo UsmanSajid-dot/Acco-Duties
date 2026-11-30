@@ -2,10 +2,6 @@
 
 Base models for the tracker application.
 
-make an empty dictionary to store the models in
-loop through every field in the dataclass.
-get that fields value as enum and use its value.
-
 
 """
 from dataclasses import fields
