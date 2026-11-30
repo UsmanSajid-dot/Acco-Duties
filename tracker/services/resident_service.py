@@ -6,10 +6,24 @@ class ResidentService:
     def __init__(self, repo):
         self.repository = repo
 
+    def _email_taken(self, email, ignore_id=None):
+        """True if another resident already uses this email (case-insensitive)."""
+        for other in self.list_residents():
+            if other.resident_id != ignore_id and other.email.lower() == email.lower():
+                return True
+        return False
+
     def create_resident(self, name, email, phone):
+        #Validate name
+        if not name.strip():
+            raise ValidationError("Name cannot be empty.")
+
         # Validate the email
         if not is_valid_email(email):
             raise ValidationError(f"Invalid email format: {email}")
+
+        if self._email_taken(email):
+            raise ValidationError("That email is already used by another resident.")
 
         # Create a new Resident instance
         new_resident = self.repository.model_cls(name=name, email=email, phone=phone)
