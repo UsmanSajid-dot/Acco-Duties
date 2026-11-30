@@ -34,12 +34,11 @@ class Repository:
         return self.store.delete(self.table, record_id)
 
     def update(self, model):
-        """Update an existing model in the store."""
-        record = model.to_dict()
+        """Save changes to an existing model."""
         pk = f"{self.table}_id"
-        if not hasattr(model, pk):
-            raise ValueError(f"Model must have {pk} set for update.")
         record_id = getattr(model, pk)
-        self.store.data[self.table][str(record_id)] = record
-        self.store.save()
+        if record_id is None:
+            raise ValueError(f"Cannot update: {pk} is not set.")
+        if not self.store.update(self.table, record_id, model.to_dict()):
+            raise ValueError(f"No {self.table} with ID {record_id}.")
         return model
