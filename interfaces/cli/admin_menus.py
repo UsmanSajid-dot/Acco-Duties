@@ -121,17 +121,25 @@ def run_residents_selected(services):
             except ValidationError as e:
                 print(f"Error: {e}")
         elif choice == "4":
-            print("Deleting a Resident")
-            # Add logic for this option
-            print_residents(services)  # Show residents before deletion
-            resident_id = int(input("Enter the ID of the resident to delete: "))
+            print_residents(services)
+            try:
+                resident_id = int(input("\nEnter the ID of the resident to delete: ").strip())
+            except ValueError:
+                print("Please enter a number.")
+                continue
+
             resident = services.resident.get_resident_by_id(resident_id)
-            if resident:
-                # Assuming you have a delete method in your service
-                services.resident.delete_resident(resident_id)
-                print(f"Resident with ID {resident_id} has been deleted.")
-            else:
-                print(f"No resident found with ID {resident_id}.")  
+            if resident is None:
+                print(f"No resident found with ID {resident_id}.")
+                continue
+
+            answer = input(f"Delete {resident.name}? This can't be undone. (y/n): ").strip().lower()
+            if answer != "y":
+                print("Cancelled.")
+                continue
+
+            services.resident.delete_resident(resident_id)
+            print(f"Deleted {resident.name}.") 
 
         elif choice == "0":
             print("Logging out...")
@@ -140,8 +148,6 @@ def run_residents_selected(services):
             print("Invalid choice. Please try again.")
     print("Press any key to return to the previous menu.")
     return
-
-    # Add logic for this option
 
 def print_residents(services):
     residents = services.resident.list_residents()

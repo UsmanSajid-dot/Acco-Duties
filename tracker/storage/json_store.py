@@ -18,21 +18,21 @@ class JsonStore:
             }
 
     def save(self):
-        with open(self.file_path + ".tmp", 'w') as f:
-            json.dump(self.data, f)
-        os.replace(self.file_path + ".tmp", self.file_path)
+        folder = os.path.dirname(self.file_path)
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        tmp_file_path = self.file_path + ".tmp"
+
+        with open(tmp_file_path, 'w') as f:
+            json.dump(self.data, f, indent=2)
+        os.replace(tmp_file_path, self.file_path)
 
 
     def insert(self, table, record):
         """Give the record a new ID, store it, save it, and return the ID."""
-        # 1. new_id = ...            get an ID from next_id
-        # 2. record[...] = new_id    key is the table name + "_id" (use an f-string)
-        # 3. self.data[table][...] = record    key must be str(new_id)
-        # 4. self.save()
-        # 5. return new_id
         new_id = self.next_id(table)
         record[f"{table}_id"] = new_id
-        self.data[table][str(new_id)] = record
+        self.data.setdefault(table, {})[str(new_id)] = record
         self.save()
         return new_id
 

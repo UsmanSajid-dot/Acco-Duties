@@ -9,7 +9,7 @@ def show_tenant_menu():
     choice = input("Please select an option: ")
     return choice
 
-def run_tenant():
+def run_tenant(services):
     while True:
         choice = show_tenant_menu()
         if choice == "1":
