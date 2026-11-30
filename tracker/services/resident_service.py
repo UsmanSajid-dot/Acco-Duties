@@ -14,6 +14,11 @@ class ResidentService:
         return False
 
     def create_resident(self, name, email, phone):
+        name, email, phone = name.strip(), email.strip(), phone.strip()
+
+        if not name:
+            raise ValidationError("Name cannot be empty.")
+
         #Validate name
         if not name.strip():
             raise ValidationError("Name cannot be empty.")
