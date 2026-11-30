@@ -6,7 +6,7 @@ from tracker.services.container import Services
 from tracker.services.resident_service import ResidentService
 
 if __name__ == "__main__":
-    store = JsonStore("data/test_store.json")
+    store = JsonStore("data/accomodation.json")
     resident_repo = Repository(store, "resident", Resident)
     resident_service = ResidentService(resident_repo)
     services = Services(resident=resident_service)
