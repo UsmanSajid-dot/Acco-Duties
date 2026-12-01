@@ -1,7 +1,8 @@
 from tracker.utils.exceptions import ValidationError
+from interfaces.cli.helpers import header, menu, table, success
 
 def show_admin_menu(): 
-    print("==Admin Menu:")    
+    header("Admin", "Menu")
     print("     1. Accommodations, floors, rooms & facilities")
     print("     2. Residents & tenancies")
     print("     3. Cleaning rotas")
@@ -14,20 +15,14 @@ def show_admin_menu():
     return choice
 
 def show_admin_residents_menu():
-    print("==Admin Residents Menu:")
-    print("     1. Residents")
-    print("     2. Tenancies")
-    print("     0. Back to Admin Menu")
-
+    header("Admin", "Residents & Tenancies")
+    menu({"1": "Residents", "2": "Tenancies", "0": "Back to Admin Menu"})
     choice = input("Please select an option: ")
     return choice
 def show_admin_residents_selected_menu():
-    print("==Admin Residents Selected Menu:")
-    print("     1. Show Residents")
-    print("     2. Add a new Resident")
-    print("     3. Edit a Resident")
-    print("     4. Delete a Resident")
-    print("     0. Back to Admin Residents Menu")
+    header("Admin", "Residents Selected")
+    menu({"1": "Show Residents", "2": "Add a new Resident", "3": "Edit a Resident", "4": "Delete a Resident", "0": "Back to Admin Residents Menu"})
+    
 
     choice = input("Please select an option: ")
     return choice
