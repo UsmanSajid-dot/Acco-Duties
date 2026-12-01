@@ -1,31 +1,32 @@
 from interfaces.cli.admin_menus import run_admin
 from interfaces.cli.tenant_menus import run_tenant
+from interfaces.cli.helpers import header, menu, table, success, error, info
 
 def show_menu():
-    print("====Welcome to Acco Duties!===")
-    print("===Your accommodation problems solved with a click!")
-    print("==Are you the Tenant or the Admin?")
-    print("==Please select an option:")
-    print("     1. Tenant")
-    print("     2. Admin")
-    print("     0. Exit")
+    header("Welcome") 
+    info("Your accommodation problems solved with a click!")
+    info("Are you the Tenant or the Admin?")
+    choice = menu({
+        "1": "Tenant",
+        "2": "Admin",
+        "0": "Exit",
+    })
+    return choice
 
-    choice = input("Please select an option: ")
-    return choice  
 
 def run(services):
     while True:
         choice = show_menu()
         if choice == "1":
-            print("Tenant selected.")
+            info("Tenant selected.")
             # Add logic for Tenant
             run_tenant(services)
         elif choice == "2":
-            print("Admin selected.")
+            info("Admin selected.")
             # Add logic for Admin
             run_admin(services)
         elif choice == "0":
-            print("Exiting...")
+            info("Exiting...")
             break
         else:
-            print("Invalid choice. Please try again.")
+            error("Invalid choice. Please try again.")

@@ -1,159 +1,111 @@
 from tracker.utils.exceptions import ValidationError
-from tracker.utils.validators import is_valid_email
-
-def show_admin_menu(): 
-    print("==Admin Menu:")    
-    print("     1. Accommodations, floors, rooms & facilities")
-    print("     2. Residents & tenancies")
-    print("     3. Cleaning rotas")
-    print("     4. Fridge slots")
-    print("     5. Repairs")
-    print("     6. Dashboard")
-    print("     0. Log out")
-
-    choice = input("Please select an option: ")
-    return choice
-
-def show_admin_residents_menu():
-    print("==Admin Residents Menu:")
-    print("     1. Residents")
-    print("     2. Tenancies")
-    print("     0. Back to Admin Menu")
-
-    choice = input("Please select an option: ")
-    return choice
-def show_admin_residents_selected_menu():
-    print("==Admin Residents Selected Menu:")
-    print("     1. Show Residents")
-    print("     2. Add a new Resident")
-    print("     3. Edit a Resident")
-    print("     4. Delete a Resident")
-    print("     0. Back to Admin Residents Menu")
-
-    choice = input("Please select an option: ")
-    return choice
+from interfaces.cli.helpers import (
+    header, menu, ask, ask_int, confirm, table,
+    success, error, warning, info,
+)
 
 
 def run_admin(services):
+    """Admin main menu: one level above every area."""
     while True:
-        choice = show_admin_menu()
+        header("Admin")
+        choice = menu({
+            "1": "Accommodations",
+            "2": "Floors, rooms & facilities",
+            "3": "Residents",
+            "4": "Tenancies",
+            "5": "Cleaning rotas",
+            "6": "Fridge slots",
+            "7": "Repairs",
+            "8": "Dashboard",
+            "0": "Log out",
+        })
+        if choice == "3":
+            residents_menu(services)
+        elif choice in ("1", "2", "4", "5", "6", "7", "8"):
+            info("Coming soon.")
+        elif choice == "0":
+            break
+        else:
+            error("Invalid choice. Please try again.")
+
+
+def residents_menu(services):
+    """Residents area: show, add, edit, delete."""
+    while True:
+        header("Admin", "Residents")
+        choice = menu({
+            "1": "Show residents",
+            "2": "Add resident",
+            "3": "Edit resident",
+            "4": "Delete resident",
+            "0": "Back",
+        })
         if choice == "1":
-            print("Accommodations, floors, rooms & facilities selected.")
-            # Add logic for this option
+            show_residents(services)
         elif choice == "2":
-            print("Residents & tenancies selected.")
-            # Add logic for this option  
-            run_residents(services)
+            add_resident(services)
         elif choice == "3":
-            print("Cleaning rotas selected.")
-            # Add logic for this option
+            edit_resident(services)
         elif choice == "4":
-            print("Fridge slots selected.")
-            # Add logic for this option
-        elif choice == "5":
-            print("Repairs selected.")
-            # Add logic for this option
-        elif choice == "6":
-            print("Dashboard selected.")
-            # Add logic for this option
+            delete_resident(services)
         elif choice == "0":
-            print("Logging out...")
             break
         else:
-            print("Invalid choice. Please try again.")
+            error("Invalid choice. Please try again.")
 
-def run_residents(services):
-    while True:
-        choice = show_admin_residents_menu()
-        if choice == "1":
-            print("Residents selected.")
-            # Add logic for this option
-            run_residents_selected(services)
-        elif choice == "2":
-            print("Tenancies selected.")
-            # Add logic for this option  
-        elif choice == "0":
-            print("Logging out...")
-            break
-        else:
-            print("Invalid choice. Please try again.")
 
-def run_residents_selected(services):
-    while True:
-        choice = show_admin_residents_selected_menu()
-        if choice == "1":
-            print("Showing Residents")
-            # Add logic for this option
-            print_residents(services)  # Example of calling a service method
-        elif choice == "2":
-            print("Adding a new Resident")
-            # Add logic for this option
-            name = input("Enter resident's name: ")
-            email = input("Enter resident's email: ")
-            phone = input("Enter resident's phone: ")
-            try:
-                new_resident = services.resident.create_resident(name, email, phone)
-                print(f"Resident added: {new_resident.name},\nEmail: {new_resident.email},\nPhone: {new_resident.phone},\nID: {new_resident.resident_id}")
-            except ValidationError as e:
-                print(f"Error: {e}")
-        elif choice == "3":
-            print_residents(services)
-            try:
-                resident_id = int(input("\nEnter the ID of the resident to edit: ").strip())
-            except ValueError:
-                print("Please enter a number.")
-                continue
-
-            resident = services.resident.get_resident_by_id(resident_id)
-            if resident is None:
-                print(f"No resident found with ID {resident_id}.")
-                continue
-
-            print("Press Enter to keep the current value.")
-            new_name = input(f"Name [{resident.name}]: ")
-            new_email = input(f"Email [{resident.email}]: ")
-            new_phone = input(f"Phone [{resident.phone}]: ")
-
-            try:
-                updated = services.resident.update_resident(resident_id, new_name, new_email, new_phone)
-                print(f"Updated {updated.name} (ID {updated.resident_id}).")
-            except ValidationError as e:
-                print(f"Error: {e}")
-        elif choice == "4":
-            print_residents(services)
-            try:
-                resident_id = int(input("\nEnter the ID of the resident to delete: ").strip())
-            except ValueError:
-                print("Please enter a number.")
-                continue
-
-            resident = services.resident.get_resident_by_id(resident_id)
-            if resident is None:
-                print(f"No resident found with ID {resident_id}.")
-                continue
-
-            answer = input(f"Delete {resident.name}? This can't be undone. (y/n): ").strip().lower()
-            if answer != "y":
-                print("Cancelled.")
-                continue
-
-            services.resident.delete_resident(resident_id)
-            print(f"Deleted {resident.name}.") 
-
-        elif choice == "0":
-            print("Logging out...")
-            break
-        else:
-            print("Invalid choice. Please try again.")
-    print("Press any key to return to the previous menu.")
-    return
-
-def print_residents(services):
+def show_residents(services):
     residents = services.resident.list_residents()
-    if not residents:
-        print("No residents found.")
-    else:
-        print(f"{'ID':<4} {'Name':<20} {'Email':<28} {'Phone':<12}")
-        print(f"{'-'*4} {'-'*20} {'-'*28} {'-'*12}")
-        for resident in residents:
-            print(f"{resident.resident_id:<4} {resident.name:<20} {resident.email:<28} {resident.phone:<12}")
+    table(["ID", "Name", "Email", "Phone"],
+          [[r.resident_id, r.name, r.email, r.phone] for r in residents])
+
+
+def add_resident(services):
+    header("Admin", "Residents", "Add")
+    name = ask("Name")
+    email = ask("Email")
+    phone = ask("Phone")
+    try:
+        resident = services.resident.create_resident(name, email, phone)
+        success(f"Added {resident.name} (ID {resident.resident_id}).")
+    except ValidationError as e:
+        error(str(e))
+
+
+def edit_resident(services):
+    header("Admin", "Residents", "Edit")
+    show_residents(services)
+    resident_id = ask_int("Resident ID")
+    resident = services.resident.get_resident_by_id(resident_id)
+    if resident is None:
+        error(f"No resident with ID {resident_id}.")
+        return
+
+    info("Press Enter to keep the current value.")
+    name = ask(f"Name [{resident.name}]")
+    email = ask(f"Email [{resident.email}]")
+    phone = ask(f"Phone [{resident.phone}]")
+    try:
+        updated = services.resident.update_resident(resident_id, name, email, phone)
+        success(f"Updated {updated.name}.")
+    except ValidationError as e:
+        error(str(e))
+
+
+def delete_resident(services):
+    header("Admin", "Residents", "Delete")
+    show_residents(services)
+    resident_id = ask_int("Resident ID")
+    resident = services.resident.get_resident_by_id(resident_id)
+    if resident is None:
+        error(f"No resident with ID {resident_id}.")
+        return
+
+    warning(f"Delete {resident.name}? This can't be undone.")
+    if not confirm("Confirm"):
+        info("Cancelled.")
+        return
+
+    services.resident.delete_resident(resident_id)
+    success(f"Deleted {resident.name}.")
