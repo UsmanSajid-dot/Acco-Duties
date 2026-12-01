@@ -92,7 +92,6 @@ def run_residents_selected(services):
             email = input("Enter resident's email: ")
             phone = input("Enter resident's phone: ")
             try:
-                is_valid_email(email)
                 new_resident = services.resident.create_resident(name, email, phone)
                 print(f"Resident added: {new_resident.name},\nEmail: {new_resident.email},\nPhone: {new_resident.phone},\nID: {new_resident.resident_id}")
             except ValidationError as e:
