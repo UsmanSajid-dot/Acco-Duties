@@ -2,7 +2,6 @@ class Repository:
     """Converts between models and stored records for one table."""
 
     def __init__(self, store, table, model_cls):
-        # keep all three on self
         self.store = store
         self.table = table
         self.model_cls = model_cls
@@ -42,3 +41,14 @@ class Repository:
         if not self.store.update(self.table, record_id, model.to_dict()):
             raise ValueError(f"No {self.table} with ID {record_id}.")
         return model
+
+    def find(self, **filters):
+        """Return models whose fields equal every given filter, e.g. find(floor_id=2)."""
+        results = []
+        for record in self.store.get_all(self.table):
+            model = self.model_cls.from_dict(record)
+            if all(getattr(model, k) == v for k, v in filters.items()):
+                results.append(model)
+        return results
+
+    

@@ -3,6 +3,9 @@ from interfaces.cli.helpers import (
     header, menu, ask, ask_int, confirm, table,
     success, error, warning, info,
 )
+from interfaces.cli.admin_property import (
+    accommodations_menu, building_menu, choose_accommodation, choose_floor
+)
 
 
 def run_admin(services):
@@ -20,9 +23,15 @@ def run_admin(services):
             "8": "Dashboard",
             "0": "Log out",
         })
-        if choice == "3":
+        if choice == "1":
+            accommodations_menu(services)
+        elif choice == "2":
+            accommodation = choose_accommodation(services)
+            if accommodation is not None:
+                building_menu(services, accommodation)
+        elif choice == "3":
             residents_menu(services)
-        elif choice in ("1", "2", "4", "5", "6", "7", "8"):
+        elif choice in ("4", "5", "6", "7", "8"):
             info("Coming soon.")
         elif choice == "0":
             break
