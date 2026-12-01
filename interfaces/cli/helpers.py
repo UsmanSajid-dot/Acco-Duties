@@ -1,9 +1,12 @@
+
+WIDTH = 50
+
 def header(*args):
     """Print a header with the provided arguments."""
-    print("\n" + "=" * 50)
+    print("\n" + "=" * WIDTH)
     for arg in args:
-        print(f"== {arg}")
-    print("=" * 50 + "\n")
+        print(f" ACCO-DUTIES  ·  {arg}")
+    print("=" * WIDTH + "\n")
 
 def menu(options):
     """Display a menu with the provided options and return the user's choice."""
