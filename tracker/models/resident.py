@@ -1,6 +1,5 @@
 from tracker.models.base import BaseModel
 from dataclasses import dataclass
-import json
 
 @dataclass
 class Resident(BaseModel):
