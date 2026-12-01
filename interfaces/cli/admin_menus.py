@@ -1,5 +1,4 @@
 from tracker.utils.exceptions import ValidationError
-from tracker.utils.validators import is_valid_email
 
 def show_admin_menu(): 
     print("==Admin Menu:")    
