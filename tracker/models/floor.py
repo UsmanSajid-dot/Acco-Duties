@@ -5,7 +5,6 @@ from dataclasses import dataclass
 class Floor(BaseModel):
     """Model representing a floor in an accommodation."""
   
-    name: str
     accommodation_id: int
     floor_number: int
     name: str
