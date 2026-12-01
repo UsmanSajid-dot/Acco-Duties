@@ -3,7 +3,7 @@ from interfaces.cli.tenant_menus import run_tenant
 
 def show_menu():
     print("====Welcome to Acco Duties!===")
-    print("===Your accomodation problems solved with a click!")
+    print("===Your accommodation problems solved with a click!")
     print("==Are you the Tenant or the Admin?")
     print("==Please select an option:")
     print("     1. Tenant")
