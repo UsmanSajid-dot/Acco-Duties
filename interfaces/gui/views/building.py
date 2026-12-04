@@ -5,3 +5,6 @@ class BuildingView(ttk.Frame):
         super().__init__(parent)
         self.services = services
         self.create_widgets()   
+
+    def create_widgets(self):
+        ttk.Label(self, text="Building", font=("Helvetica", 14, "bold")).pack(anchor="w")
