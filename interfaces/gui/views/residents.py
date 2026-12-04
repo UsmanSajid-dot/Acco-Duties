@@ -42,6 +42,15 @@ class ResidentsView(ttk.Frame):
         ttk.Button(form, text="Add resident", command=self.add).grid(
             row=3, column=0, columnspan=2, sticky="ew", pady=(12, 0))
 
+        ttk.Button(form, text="Save changes", command=self.save).grid(
+            row=4, column=0, columnspan=2, sticky="ew", pady=(6, 0))
+        ttk.Button(form, text="Delete", command=self.delete).grid(
+            row=5, column=0, columnspan=2, sticky="ew", pady=(6, 0))
+        ttk.Button(form, text="Clear", command=self.clear_form).grid(
+            row=6, column=0, columnspan=2, sticky="ew", pady=(6, 0))
+
+        self.tree.bind("<<TreeviewSelect>>", self.on_select)
+
     def refresh(self):
         self.tree.delete(*self.tree.get_children())
         for r in self.services.resident.list_residents():
@@ -51,6 +60,7 @@ class ResidentsView(ttk.Frame):
     def clear_form(self):
         for var in (self.name_var, self.email_var, self.phone_var):
             var.set("")
+        self.tree.selection_remove(self.tree.selection())
 
     def add(self):
         try:
@@ -60,5 +70,52 @@ class ResidentsView(ttk.Frame):
             messagebox.showerror("Could not add resident", str(e))
             return
         messagebox.showinfo("Added", f"{resident.name} added (ID {resident.resident_id}).")
+        self.clear_form()
+        self.refresh()
+
+    def selected_id(self):
+        selection = self.tree.selection()
+        if not selection:
+            messagebox.showwarning("No resident selected", "Select a resident in the table first.")
+            return None
+        return int(selection[0])
+
+    def on_select(self, event):
+        selection = self.tree.selection()
+        if not selection:
+            return
+        resident = self.services.resident.get_resident_by_id(int(selection[0]))
+        if resident:
+            self.name_var.set(resident.name)
+            self.email_var.set(resident.email)
+            self.phone_var.set(resident.phone)
+
+    def save(self):
+        resident_id = self.selected_id()
+        if resident_id is None:
+            return
+        try:
+            updated = self.services.resident.update_resident(
+                resident_id, self.name_var.get(), self.email_var.get(), self.phone_var.get())
+        except ValidationError as e:
+            messagebox.showerror("Could not save changes", str(e))
+            return
+        if updated is None:
+            messagebox.showerror("Not found", "That resident no longer exists.")
+        else:
+            messagebox.showinfo("Saved", "Resident updated.")
+        self.clear_form()
+        self.refresh()
+
+    def delete(self):
+        resident_id = self.selected_id()
+        if resident_id is None:
+            return
+        resident = self.services.resident.get_resident_by_id(resident_id)
+        if not messagebox.askyesno("Delete resident",
+                                   f"Delete {resident.name}? This cannot be undone."):
+            return
+        self.services.resident.delete_resident(resident_id)
+        messagebox.showinfo("Deleted", f"{resident.name} deleted.")
         self.clear_form()
         self.refresh()
