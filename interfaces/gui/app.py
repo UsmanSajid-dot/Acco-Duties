@@ -8,7 +8,7 @@ from interfaces.gui.helpers import coming_soon
 def run_gui(services):
     root = tk.Tk()
     root.title("Acco-Duties")
-    root.geometry("900x600")
+    root.geometry("1920x1080")
     show_start(root, services)
     root.mainloop()
 
