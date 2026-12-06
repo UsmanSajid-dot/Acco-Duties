@@ -9,7 +9,7 @@ from tracker.models.facility import Facility
 from tracker.services.container import Services
 from tracker.services.resident_service import ResidentService
 from tracker.services.property_service import PropertyService
-
+import sys
 
 if __name__ == "__main__":
     store = JsonStore("data/accommodation.json")
@@ -25,6 +25,8 @@ if __name__ == "__main__":
 
     services = Services(resident=resident_service, property=property_service)
 
-
-
-    run(services)
+    if "--gui" in sys.argv:
+        from interfaces.gui.app import run_gui
+        run_gui(services)
+    else:
+        run(services)
