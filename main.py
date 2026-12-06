@@ -9,6 +9,8 @@ from tracker.models.facility import Facility
 from tracker.services.container import Services
 from tracker.services.resident_service import ResidentService
 from tracker.services.property_service import PropertyService
+from tracker.services.repair_service import RepairService
+from tracker.models.repair import Repair
 import sys
 
 if __name__ == "__main__":
@@ -23,7 +25,10 @@ if __name__ == "__main__":
     facility_repo = Repository(store, "facility", Facility)
     property_service = PropertyService(accommodation_repo, floor_repo, room_repo, facility_repo)
 
-    services = Services(resident=resident_service, property=property_service)
+    repair_repo = Repository(store, "repair", Repair)
+    repair_service = RepairService(repair_repo)
+
+    services = Services(resident=resident_service, property=property_service, repair=repair_service)
 
     if "--gui" in sys.argv:
         from interfaces.gui.app import run_gui
