@@ -26,8 +26,7 @@ if __name__ == "__main__":
     property_service = PropertyService(accommodation_repo, floor_repo, room_repo, facility_repo)
 
     repair_repo = Repository(store, "repair", Repair)
-    repair_service = RepairService(repair_repo)
-
+    repair_service = RepairService(repair_repo,resident_repo)
     services = Services(resident=resident_service, property=property_service, repair=repair_service)
 
     if "--gui" in sys.argv:

@@ -6,7 +6,7 @@ from interfaces.cli.helpers import (
 from interfaces.cli.admin_property import (
     accommodations_menu, building_menu, choose_accommodation, choose_floor
 )
-
+from interfaces.cli.admin_repairs import repairs_menu
 
 def run_admin(services):
     """Admin main menu: one level above every area."""
@@ -31,7 +31,9 @@ def run_admin(services):
                 building_menu(services, accommodation)
         elif choice == "3":
             residents_menu(services)
-        elif choice in ("4", "5", "6", "7", "8"):
+        elif choice == "7":
+            repairs_menu(services)
+        elif choice in ("4", "5", "6", "8"):
             info("Coming soon.")
         elif choice == "0":
             break
