@@ -32,7 +32,7 @@ def run_tenant(services):
         elif choice == "4":
             print("Report a repair selected.")
             # Add logic for this option
-            report_repair(services)
+            report_repair(services, resident)
         elif choice == "5":
             print("My repairs selected.")
             # Add logic for this option
@@ -70,7 +70,7 @@ def show_my_details(resident):
     table(["ID", "Name", "Email", "Phone"],
           [[resident.resident_id, resident.name, resident.email, resident.phone]])
 
-def report_repair(services):
+def report_repair(services, resident):
     header("Tenant", "Report a Repair")
     location = ask("Where is the problem? (e.g., Kitchen, Bathroom, Room etc.)")
     description = ask("Describe the problem")
@@ -90,7 +90,7 @@ def report_repair(services):
         success(f"Repair reported with ID {repair.repair_id}.")
     except ValidationError as e:
         error(str(e))
-        
+
 def show_my_repairs(services, resident):
     header("Tenant", "My Repairs")
     repairs = services.repair.repairs_for_resident(resident.resident_id)
