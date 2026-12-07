@@ -57,21 +57,31 @@ def info(msg):
 
 
 def table(columns, rows):
-    """Display a table with the provided columns and rows."""
-    # Calculate column widths
-    col_widths = [len(col) for col in columns]
+    # column widths
+    widths = []
+    for column in columns:
+        widths.append(len(column))
     for row in rows:
-        for i, cell in enumerate(row):
-            col_widths[i] = max(col_widths[i], len(str(cell)))
+        for i in range(len(row)):
+            if len(str(row[i])) > widths[i]:
+                widths[i] = len(str(row[i]))
 
-    # Print header
-    header_line = " | ".join(f"{col:<{col_widths[i]}}" for i, col in enumerate(columns))
+    # header
+    header_line = ""
+    for i in range(len(columns)):
+        if i > 0:
+            header_line += " | "
+        header_line += columns[i].ljust(widths[i])
     print(header_line)
     print("-" * len(header_line))
 
-    # Print rows
+    # One line per row
     for row in rows:
-        row_line = " | ".join(f"{str(cell):<{col_widths[i]}}" for i, cell in enumerate(row))
-        print(row_line)
+        line = ""
+        for i in range(len(row)):
+            if i > 0:
+                line = line + " | "
+            line = line + str(row[i]).ljust(widths[i])
+        print(line)
 
     
