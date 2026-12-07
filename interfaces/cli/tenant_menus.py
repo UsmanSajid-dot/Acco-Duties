@@ -2,7 +2,13 @@ from interfaces.cli.helpers import (
     header, menu, ask, ask_int, confirm, table,
     success, error, warning, info,
 )
+from tracker.models.enums import Priority
+from tracker.utils.exceptions import ValidationError
+
 def run_tenant(services):
+    resident = login(services)
+    if resident is None:
+        return
     while True:
         header("Tenant", "Main Menu")
         choice = menu({
@@ -16,7 +22,7 @@ def run_tenant(services):
         if choice == "1":
             print("My details selected.")
             # Add logic for this option
-            show_my_details(services)
+            show_my_details(resident)
         elif choice == "2":
             print("My cleaning duties selected.")
             # Add logic for this option
@@ -30,7 +36,7 @@ def run_tenant(services):
         elif choice == "5":
             print("My repairs selected.")
             # Add logic for this option
-            show_my_repairs(services)
+            show_my_repairs(services, resident)
         elif choice == "0":
             print("Logging out...")
             break
@@ -79,3 +85,21 @@ def report_repair(services):
         error("Invalid choice. Repair not reported.")
         return
 
+    try:
+        repair = services.repair.report_repair(resident.resident_id, location, description, priority)
+        success(f"Repair reported with ID {repair.repair_id}.")
+    except ValidationError as e:
+        error(str(e))
+        
+def show_my_repairs(services, resident):
+    header("Tenant", "My Repairs")
+    repairs = services.repair.repairs_for_resident(resident.resident_id)
+    if not repairs:
+        info("You have not reported any repairs yet.")
+        return
+
+    rows = []
+    for repair in repairs:
+        rows.append([repair.repair_id, repair.priority.value, repair.status.value,
+                     repair.location, repair.description, repair.reported_on])
+    table(["ID", "Priority", "Status", "Location", "Description", "Reported On"], rows)
