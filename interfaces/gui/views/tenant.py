@@ -98,8 +98,9 @@ class TenantDutiesView(ttk.Frame):
         body = ttk.Frame(self)
         body.pack(fill="both", expand=True)
 
-        columns = [("id", "ID", 50), ("week", "Week starting", 120),
-                   ("facility", "Facility", 240), ("status", "Status", 100)]
+        columns = [("id", "ID", 50), ("week", "Week starting", 110),
+                   ("facility", "Facility", 220), ("status", "Status", 90), ("recorded", "Recorded at", 140)]
+        
         self.tree = make_tree(body, columns)
         self.tree.pack(side="left", fill="both", expand=True)
 
@@ -112,7 +113,8 @@ class TenantDutiesView(ttk.Frame):
             self.tree.delete(row)
         for duty in self.services.rota.duties_for_resident(self.resident.resident_id):
             facility_name = self.services.rota.facility_name(duty.facility_id)
-            values = (duty.cleaning_duty_id, duty.week_start, facility_name, duty.status.value)
+            values = (duty.cleaning_duty_id, duty.week_start, facility_name, duty.status.value,
+                      duty.completed_text())            
             self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=values)
         resort(self.tree)
 

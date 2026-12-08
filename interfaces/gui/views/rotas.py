@@ -4,8 +4,8 @@ from tkinter import ttk, messagebox
 from interfaces.gui.helpers import make_tree, resort
 from tracker.utils.exceptions import ValidationError
 
-COLUMNS = [("id", "ID", 50), ("week", "Week starting", 120), ("resident", "Resident", 180),
-           ("status", "Status", 100)]
+COLUMNS = [("id", "ID", 50), ("week", "Week starting", 110), ("resident", "Resident", 160),
+           ("status", "Status", 90), ("recorded", "Recorded at", 140)]
 
 class RotasView(ttk.Frame):
     def __init__(self, parent, services):
@@ -84,8 +84,8 @@ class RotasView(ttk.Frame):
                 name = "(removed)"
             else:
                 name = resident.name
-            values = (duty.cleaning_duty_id, duty.week_start, name, duty.status.value)
-            self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=values)
+        values = (duty.cleaning_duty_id, duty.week_start, name, duty.status.value, duty.completed_text())            
+        self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=values)
         resort(self.tree)  # keep the user's chosen sort after reloading
 
     def make_rota(self):
