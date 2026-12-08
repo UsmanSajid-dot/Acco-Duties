@@ -50,7 +50,7 @@ def print_rota(services, duties):
             name = "(removed)"
         else:
             name = resident.name
-            rows.append([duty.cleaning_duty_id, duty.week_start, name, duty.status.value,
+        rows.append([duty.cleaning_duty_id, duty.week_start, name, duty.status.value,
                      duty.completed_text()])
     table(["ID", "Week starting", "Resident", "Status", "Recorded at"], rows)
 
