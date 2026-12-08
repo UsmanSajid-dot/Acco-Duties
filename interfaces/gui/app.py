@@ -45,7 +45,7 @@ def open_admin_notebook(root, services):
     notebook.add(ResidentsView(notebook, services), text="Residents")
     notebook.add(BuildingView(notebook, services), text="Building")
     notebook.add(RepairsView(notebook, services), text="Repairs")
-    notebook.add(coming_soon(notebook, "Tenancies"), text="Tenancies")
+    notebook.add(RotasView(notebook, services), text="Rotas")    
     notebook.pack(fill="both", expand=True, padx=10, pady=10)
 
 def open_tenant_notebook(root, services):
