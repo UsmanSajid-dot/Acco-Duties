@@ -11,6 +11,7 @@ from tracker.services.resident_service import ResidentService
 from tracker.services.property_service import PropertyService
 from tracker.services.repair_service import RepairService
 from tracker.services.rota_service import RotaService
+from tracker.models.cleaning_duty import CleaningDuty
 from tracker.models.repair import Repair
 import sys
 
@@ -29,8 +30,8 @@ if __name__ == "__main__":
     repair_repo = Repository(store, "repair", Repair)
     repair_service = RepairService(repair_repo,resident_repo)
 
-    duty_repo = Repository(store, "repair", Repair)
-    rota_service = RotaService(duty_repo,resident_repo,facility_repo)
+    duty_repo = Repository(store, "cleaning_duty", CleaningDuty)
+    rota_service = RotaService(duty_repo,facility_repo, resident_repo)
     
     services = Services(resident=resident_service, property=property_service, repair=repair_service, rota = rota_service)
 
