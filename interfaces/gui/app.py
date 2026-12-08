@@ -6,6 +6,8 @@ from interfaces.gui.views.residents import ResidentsView
 from interfaces.gui.views.building import BuildingView
 from interfaces.gui.views.tenant import TenantRepairsView
 from interfaces.gui.views.repairs import RepairsView
+from interfaces.gui.views.rotas import RotasView
+from interfaces.gui.views.tenant import TenantDutiesView
 from interfaces.gui.helpers import coming_soon
 def run_gui(services):
     root = tk.Tk()
@@ -42,8 +44,8 @@ def open_admin_notebook(root, services):
     notebook = ttk.Notebook(root)
     notebook.add(ResidentsView(notebook, services), text="Residents")
     notebook.add(BuildingView(notebook, services), text="Building")
-    for name in ("Tenancies", "Rotas", "Repairs"):
-        notebook.add(coming_soon(notebook, name), text=name)
+    notebook.add(RepairsView(notebook, services), text="Repairs")
+    notebook.add(coming_soon(notebook, "Tenancies"), text="Tenancies")
     notebook.pack(fill="both", expand=True, padx=10, pady=10)
 
 def open_tenant_notebook(root, services):
@@ -89,6 +91,6 @@ def open_tenant_screen(root, services, resident):
 
     notebook = ttk.Notebook(root)
     notebook.add(TenantRepairsView(notebook, services, resident), text="My repairs")
-    notebook.add(coming_soon(notebook, "My cleaning duties"), text="My cleaning duties")
+    notebook.add(TenantDutiesView(notebook, services, resident), text="My cleaning duties")
     notebook.add(coming_soon(notebook, "My fridge slot"), text="My fridge slot")
     notebook.pack(fill="both", expand=True, padx=10, pady=10)

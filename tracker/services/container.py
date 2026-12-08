@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from tracker.services.resident_service import ResidentService
 from tracker.services.property_service import PropertyService
 from tracker.services.repair_service import RepairService
+from tracker.services.rota_service import RotaService
 
 @dataclass
 class Services:
@@ -9,3 +10,4 @@ class Services:
     resident: ResidentService
     property: PropertyService
     repair: RepairService
+    rota: RotaService

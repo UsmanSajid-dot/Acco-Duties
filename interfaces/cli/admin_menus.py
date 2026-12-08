@@ -1,4 +1,5 @@
 from tracker.utils.exceptions import ValidationError
+from interfaces.cli.admin_rotas import rotas_menu
 from interfaces.cli.helpers import (
     header, menu, ask, ask_int, confirm, table,
     success, error, warning, info,
@@ -31,9 +32,11 @@ def run_admin(services):
                 building_menu(services, accommodation)
         elif choice == "3":
             residents_menu(services)
+        elif choice == "5":
+            rotas_menu(services)
         elif choice == "7":
             repairs_menu(services)
-        elif choice in ("4", "5", "6", "8"):
+        elif choice in ("4", "6", "8"):
             info("Coming soon.")
         elif choice == "0":
             break

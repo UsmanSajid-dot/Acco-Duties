@@ -82,3 +82,19 @@ class TenantRepairsView(ttk.Frame):
         self.location_entry.delete(0, tk.END)
         self.description_entry.delete(0, tk.END)
         self.refresh()
+
+        
+class TenantDutiesView(ttk.Frame):
+    def __init__(self, parent, services, resident):
+        super().__init__(parent, padding=10)
+        self.services = services
+        self.resident = resident
+
+        ttk.Label(self, text="My cleaning duties", font=("Helvetica", 14, "bold")).pack(anchor="w", pady=(0, 10))
+        self.tree = make_tree(self, [("week", "Week starting", 140), ("facility", "Facility", 200)])
+        self.tree.pack(fill="both", expand=True)
+
+        duties = self.services.rota.duties_for_resident(self.resident.resident_id)
+        for duty in duties:
+            facility_name = self.services.rota.facility_name(duty.facility_id)
+            self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=(duty.week_start, facility_name))

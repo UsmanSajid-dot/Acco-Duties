@@ -26,6 +26,7 @@ def run_tenant(services):
         elif choice == "2":
             print("My cleaning duties selected.")
             # Add logic for this option
+            show_my_duties(services, resident)
         elif choice == "3":
             print("My fridge slot selected.")
             # Add logic for this option
@@ -103,3 +104,15 @@ def show_my_repairs(services, resident):
         rows.append([repair.repair_id, repair.priority.value, repair.status.value,
                      repair.location, repair.description, repair.reported_on])
     table(["ID", "Priority", "Status", "Location", "Description", "Reported On"], rows)
+
+def show_my_duties(services, resident):
+    header("Tenant", "My Cleaning Duties")
+    duties = services.rota.duties_for_resident(resident.resident_id)
+    if not duties:
+        info("You have no cleaning duties assigned.")
+        return
+
+    rows = []
+    for duty in duties:
+        rows.append([duty.week_start, services.rota.facility_name(duty.facility_id)])
+    table(["Week starting", "Facility"], rows)

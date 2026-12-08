@@ -19,3 +19,9 @@ class RepairStatus(Enum):
     OPEN = "open"
     IN_PROGRESS = "in_progress"
     RESOLVED = "resolved"
+
+class CleaningDutyStatus(Enum):
+    '''Shared enum for cleaning duty status'''
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    COMPLETED = "completed"
