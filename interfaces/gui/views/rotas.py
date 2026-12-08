@@ -84,8 +84,8 @@ class RotasView(ttk.Frame):
                 name = "(removed)"
             else:
                 name = resident.name
-        values = (duty.cleaning_duty_id, duty.week_start, name, duty.status.value, duty.completed_text())            
-        self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=values)
+            values = (duty.cleaning_duty_id, duty.week_start, name, duty.status.value, duty.completed_text())
+            self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=values)
         resort(self.tree)  # keep the user's chosen sort after reloading
 
     def make_rota(self):
