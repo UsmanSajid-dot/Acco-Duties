@@ -2,7 +2,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from interfaces.gui.helpers import make_tree
+from interfaces.gui.helpers import make_tree, resort
 from tracker.models.enums import Priority
 from tracker.utils.exceptions import ValidationError
 
@@ -61,7 +61,7 @@ class TenantRepairsView(ttk.Frame):
             values = (repair.repair_id, repair.priority.value, repair.status.value,
                       repair.location, repair.description, repair.reported_on)
             self.tree.insert("", "end", iid=repair.repair_id, values=values)
-
+        resort(self.tree)
     def report(self):
         choice = self.priority_box.get()
         if choice == "High":
@@ -89,12 +89,42 @@ class TenantDutiesView(ttk.Frame):
         super().__init__(parent, padding=10)
         self.services = services
         self.resident = resident
+        self.create_widgets()
+        self.refresh()
 
+    def create_widgets(self):
         ttk.Label(self, text="My cleaning duties", font=("Helvetica", 14, "bold")).pack(anchor="w", pady=(0, 10))
-        self.tree = make_tree(self, [("week", "Week starting", 140), ("facility", "Facility", 200)])
-        self.tree.pack(fill="both", expand=True)
 
-        duties = self.services.rota.duties_for_resident(self.resident.resident_id)
-        for duty in duties:
+        body = ttk.Frame(self)
+        body.pack(fill="both", expand=True)
+
+        columns = [("id", "ID", 50), ("week", "Week starting", 120),
+                   ("facility", "Facility", 240), ("status", "Status", 100)]
+        self.tree = make_tree(body, columns)
+        self.tree.pack(side="left", fill="both", expand=True)
+
+        form = ttk.Frame(body, padding=(15, 0, 0, 0))
+        form.pack(side="left", fill="y")
+        ttk.Button(form, text="Record selected as done", command=self.mark_done).pack(fill="x")
+
+    def refresh(self):
+        for row in self.tree.get_children():
+            self.tree.delete(row)
+        for duty in self.services.rota.duties_for_resident(self.resident.resident_id):
             facility_name = self.services.rota.facility_name(duty.facility_id)
-            self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=(duty.week_start, facility_name))
+            values = (duty.cleaning_duty_id, duty.week_start, facility_name, duty.status.value)
+            self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=values)
+        resort(self.tree)
+
+    def mark_done(self):
+        selection = self.tree.selection()
+        if len(selection) == 0:
+            messagebox.showwarning("No duty selected", "Select one of your duties first.")
+            return
+        try:
+            self.services.rota.mark_done(int(selection[0]), self.resident.resident_id)
+        except ValidationError as error:
+            messagebox.showerror("Could not record duty", str(error))
+            return
+        messagebox.showinfo("Recorded", "Recorded as done. The admin will check it.")
+        self.refresh()

@@ -2,7 +2,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from interfaces.gui.helpers import make_tree
+from interfaces.gui.helpers import make_tree, resort
 from tracker.utils.exceptions import ValidationError
 
 COLUMNS = [("id", "ID", 50), ("name", "Name", 180),
@@ -58,6 +58,7 @@ class ResidentsView(ttk.Frame):
             values = (resident.resident_id, resident.name, resident.email, resident.phone)
             # row id = resident id, so selecting a row gives us the resident
             self.tree.insert("", "end", iid=resident.resident_id, values=values)
+        resort(self.tree)
 
     def clear_form(self):
         self.name_entry.delete(0, tk.END)

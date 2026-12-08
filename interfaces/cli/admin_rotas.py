@@ -1,7 +1,6 @@
 from tracker.utils.exceptions import ValidationError
 from interfaces.cli.helpers import header, menu, ask_int, confirm, table, success, error, info
 
-
 def rotas_menu(services):
     while True:
         header("Admin", "Cleaning rotas")
@@ -9,6 +8,7 @@ def rotas_menu(services):
             "1": "Show a rota",
             "2": "Make a rota",
             "3": "Clear a rota",
+            "4": "Check recorded duties",
             "0": "Back",
         })
         if choice == "1":
@@ -17,6 +17,8 @@ def rotas_menu(services):
             make_rota(services)
         elif choice == "3":
             clear_rota(services)
+        elif choice == "4":
+            check_duties(services)
         elif choice == "0":
             break
         else:
@@ -90,5 +92,37 @@ def clear_rota(services):
     try:
         count = services.rota.clear_rota(facility_id)
         success(f"Rota cleared ({count} weeks removed).")
+    except ValidationError as e:
+        error(str(e))
+
+def check_duties(services):
+    header("Admin", "Cleaning rotas", "Check")
+    duties = services.rota.duties_to_check()
+    if len(duties) == 0:
+        info("No duties are waiting to be checked.")
+        return
+
+    rows = []
+    for duty in duties:
+        resident = services.resident.get_resident_by_id(duty.resident_id)
+        if resident is None:
+            name = "(removed)"
+        else:
+            name = resident.name
+        rows.append([duty.cleaning_duty_id, duty.week_start,
+                     services.rota.facility_name(duty.facility_id), name])
+    table(["ID", "Week starting", "Facility", "Resident"], rows)
+
+    duty_id = ask_int("Duty ID to check (0 to go back)")
+    if duty_id == 0:
+        return
+    choice = menu({"1": "Verify (cleaned properly)", "2": "Send back to the resident", "0": "Cancel"})
+    try:
+        if choice == "1":
+            services.rota.verify_duty(duty_id)
+            success("Duty verified.")
+        elif choice == "2":
+            services.rota.reject_duty(duty_id)
+            success("Duty sent back. It is pending again.")
     except ValidationError as e:
         error(str(e))

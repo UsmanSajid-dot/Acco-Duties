@@ -1,11 +1,11 @@
 # Acco-Duties: admin Cleaning rotas tab (GUI)
 from tkinter import ttk, messagebox
 
-from interfaces.gui.helpers import make_tree
+from interfaces.gui.helpers import make_tree, resort
 from tracker.utils.exceptions import ValidationError
 
-COLUMNS = [("week", "Week starting", 140), ("resident", "Resident", 200)]
-
+COLUMNS = [("id", "ID", 50), ("week", "Week starting", 120), ("resident", "Resident", 180),
+           ("status", "Status", 100)]
 
 class RotasView(ttk.Frame):
     def __init__(self, parent, services):
@@ -44,6 +44,12 @@ class RotasView(ttk.Frame):
             row=1, column=0, columnspan=2, sticky="ew", pady=(10, 0))
         ttk.Button(form, text="Clear rota", command=self.clear_rota).grid(
             row=2, column=0, columnspan=2, sticky="ew", pady=(6, 0))
+        ttk.Label(form, text="Selected duty", font=("Helvetica", 12, "bold")).grid(
+            row=3, column=0, columnspan=2, sticky="w", pady=(18, 4))
+        ttk.Button(form, text="Verify", command=self.verify).grid(
+            row=4, column=0, columnspan=2, sticky="ew")
+        ttk.Button(form, text="Send back", command=self.send_back).grid(
+            row=5, column=0, columnspan=2, sticky="ew", pady=(6, 0))
 
     def load_facilities(self):
         self.facilities = self.services.rota.all_facilities()
@@ -78,7 +84,9 @@ class RotasView(ttk.Frame):
                 name = "(removed)"
             else:
                 name = resident.name
-            self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=(duty.week_start, name))
+            values = (duty.cleaning_duty_id, duty.week_start, name, duty.status.value)
+            self.tree.insert("", "end", iid=duty.cleaning_duty_id, values=values)
+        resort(self.tree)  # keep the user's chosen sort after reloading
 
     def make_rota(self):
         facility = self.current_facility()
@@ -109,4 +117,35 @@ class RotasView(ttk.Frame):
             messagebox.showerror("Could not clear rota", str(error))
             return
         messagebox.showinfo("Cleared", f"Rota cleared ({count} weeks removed).")
+        self.refresh()
+
+    def selected_duty_id(self):
+        selection = self.tree.selection()
+        if len(selection) == 0:
+            messagebox.showwarning("No duty selected", "Select a duty in the table first.")
+            return None
+        return int(selection[0])
+
+    def verify(self):
+        duty_id = self.selected_duty_id()
+        if duty_id is None:
+            return
+        try:
+            self.services.rota.verify_duty(duty_id)
+        except ValidationError as error:
+            messagebox.showerror("Could not verify", str(error))
+            return
+        messagebox.showinfo("Verified", "Duty verified.")
+        self.refresh()
+
+    def send_back(self):
+        duty_id = self.selected_duty_id()
+        if duty_id is None:
+            return
+        try:
+            self.services.rota.reject_duty(duty_id)
+        except ValidationError as error:
+            messagebox.showerror("Could not send back", str(error))
+            return
+        messagebox.showinfo("Sent back", "Duty sent back. It is pending again.")
         self.refresh()

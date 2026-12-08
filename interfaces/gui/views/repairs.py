@@ -1,6 +1,6 @@
 
 from tkinter import ttk, messagebox
-from interfaces.gui.helpers import make_tree
+from interfaces.gui.helpers import make_tree, resort
 from tracker.models.enums import RepairStatus
 from tracker.utils.exceptions import ValidationError
 
@@ -53,6 +53,7 @@ class RepairsView(ttk.Frame):
             values = (repair.repair_id, repair.priority.value, repair.status.value,
                       repair.location, repair.description, reported_by, repair.reported_on)
             self.tree.insert("", "end", iid=repair.repair_id, values=values)
+        resort(self.tree)
 
     def update_status(self):
         selection = self.tree.selection()
