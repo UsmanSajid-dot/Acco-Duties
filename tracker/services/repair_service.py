@@ -3,6 +3,8 @@ from datetime import date
 from tracker.models.repair import Repair
 from tracker.models.enums import Priority, RepairStatus
 from tracker.utils.exceptions import ValidationError
+from tracker.utils.sorting import insertion_sort
+
 
 # lower number = more urgent
 PRIORITY_RANK = {Priority.HIGH: 1, Priority.MEDIUM: 2, Priority.LOW: 3}
@@ -53,7 +55,7 @@ class RepairService:
         return self.repairs.update(repair)
 
     # Sorting
-    
+
 
     def comes_before(self, a, b):
         # more urgent first; if the same priority, the older one first
@@ -63,12 +65,4 @@ class RepairService:
 
     def sort_by_priority(self, repairs):
         # insertion sort
-        result = list(repairs)
-        for i in range(1, len(result)):
-            current = result[i]
-            j = i - 1
-            while j >= 0 and self.comes_before(current, result[j]):
-                result[j + 1] = result[j]
-                j = j - 1
-            result[j + 1] = current
-        return result
+        return insertion_sort(repairs, self.comes_before)

@@ -1,6 +1,6 @@
 from tracker.utils.exceptions import ValidationError
 from tracker.utils.validators import is_valid_email
-
+from tracker.utils.search import linear_search
 
 class ResidentService:
     def __init__(self, repo):
@@ -73,3 +73,16 @@ class ResidentService:
             resident.phone = phone
 
         return self.repository.update(resident)
+
+    def search_residents(self, text):
+        """Find residents by exact ID or part of a name (any case)."""
+        text = text.strip().lower()
+        if text == "":
+            return []
+
+        def is_match(resident):
+            if text.isdigit():
+                return resident.resident_id == int(text)
+            return text in resident.name.lower()
+
+        return linear_search(self.repository.list_all(), is_match)
