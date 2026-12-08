@@ -50,8 +50,10 @@ def print_rota(services, duties):
             name = "(removed)"
         else:
             name = resident.name
-        rows.append([duty.week_start, name])
-    table(["Week starting", "Resident"], rows)
+            rows.append([duty.cleaning_duty_id, duty.week_start, name, duty.status.value,
+                     duty.completed_text()])
+        table(["ID", "Week starting", "Resident", "Status", "Recorded at"], rows)
+
 
 
 def show_rota(services):
@@ -109,10 +111,9 @@ def check_duties(services):
             name = "(removed)"
         else:
             name = resident.name
-        rows.append([duty.cleaning_duty_id, duty.week_start,
-                     services.rota.facility_name(duty.facility_id), name])
-    table(["ID", "Week starting", "Facility", "Resident"], rows)
-
+            rows.append([duty.cleaning_duty_id, duty.week_start,
+                     services.rota.facility_name(duty.facility_id), name, duty.completed_text()])
+    table(["ID", "Week starting", "Facility", "Resident", "Recorded at"], rows)
     duty_id = ask_int("Duty ID to check (0 to go back)")
     if duty_id == 0:
         return
