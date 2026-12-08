@@ -1,3 +1,4 @@
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
 from interfaces.cli.app import run
 from tracker.storage.json_store import JsonStore
 from tracker.storage.repository import Repository

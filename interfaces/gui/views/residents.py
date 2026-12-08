@@ -1,3 +1,4 @@
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
 # Acco-Duties: Residents tab (GUI)
 import tkinter as tk
 from tkinter import ttk, messagebox

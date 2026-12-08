@@ -1,3 +1,4 @@
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
 from tracker.utils.exceptions import ValidationError
 from tracker.models.accommodation import Accommodation
 from tracker.models.floor import Floor

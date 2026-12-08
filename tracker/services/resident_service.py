@@ -1,3 +1,4 @@
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
 from tracker.utils.exceptions import ValidationError
 from tracker.utils.validators import is_valid_email
 from tracker.utils.search import linear_search

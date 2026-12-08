@@ -1,3 +1,4 @@
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
 from tracker.models.enums import RepairStatus
 from tracker.utils.exceptions import ValidationError
 from interfaces.cli.helpers import (

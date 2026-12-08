@@ -1,3 +1,4 @@
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
 # Tests for the Acco-Duties service layer.
 # Every test uses a temporary JSON file (pytest's tmp_path), so real data is never touched.
 from datetime import date

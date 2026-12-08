@@ -1,3 +1,4 @@
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
 from datetime import date, timedelta, datetime
 
 from tracker.models.cleaning_duty import CleaningDuty
