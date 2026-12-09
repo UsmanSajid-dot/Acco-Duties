@@ -17,7 +17,6 @@ Acco-Duties is a Python application that helps students in university accommodat
 ## Requirements
 - Python 3.10 or later
 - Tkinter, which is included with the standard installers for Windows and macOS
-- pytest (only for running the tests)
 
 ## Installation and run
     git clone https://github.com/UsmanSajid-dot/Acco-Duties.git
