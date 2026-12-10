@@ -17,8 +17,9 @@ from tracker.models.repair import Repair
 import sys
 
 if __name__ == "__main__":
-    store = JsonStore("data/accommodation.json")
-
+    store = JsonStore("data/accommodation.json") #use this for Live data production in app. creates new if not exist.
+    #store = JsonStore("data/sample_large.json") #use for demonstration purposes, as it has more data to show the features
+    
     resident_repo = Repository(store, "resident", Resident)
     resident_service = ResidentService(resident_repo)
     

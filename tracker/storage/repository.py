@@ -44,7 +44,6 @@ class Repository:
         return model
 
     def find(self, **filters):
-        """Return models whose fields equal every given filter, e.g. find(floor_id=2)."""
         results = []
         for record in self.store.get_all(self.table):
             model = self.model_cls.from_dict(record)

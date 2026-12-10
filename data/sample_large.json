@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "last_ids": {
-    "resident": 220,
-    "accommodation": 5,
-    "floor": 17,
-    "room": 136,
-    "facility": 34,
-    "repair": 90,
+    "resident": 222,
+    "accommodation": 6,
+    "floor": 19,
+    "room": 138,
+    "facility": 36,
+    "repair": 92,
     "cleaning_duty": 68
   },
   "resident": {
@@ -1329,6 +1329,18 @@
       "email": "fatima.evans@keele.ac.uk",
       "phone": "07700 964536",
       "resident_id": 220
+    },
+    "221": {
+      "name": "lily Murphin",
+      "email": "lily.murphin@keele.ac.uk",
+      "phone": "0987654321",
+      "resident_id": 221
+    },
+    "222": {
+      "name": "sample resident",
+      "email": "kasjdhjbc@gmail.com",
+      "phone": "0987654321",
+      "resident_id": 222
     }
   },
   "accommodation": {
@@ -1356,6 +1368,11 @@
       "name": "Hawthorns",
       "address": "Keele Road, ST5 5AU",
       "accommodation_id": 5
+    },
+    "6": {
+      "name": "Oaks Halls",
+      "address": "Keele University, ST5 5AB",
+      "accommodation_id": 6
     }
   },
   "floor": {
@@ -1460,6 +1477,18 @@
       "floor_number": 2,
       "name": "Floor 2",
       "floor_id": 17
+    },
+    "18": {
+      "accommodation_id": 6,
+      "floor_number": 0,
+      "name": "Floor 0",
+      "floor_id": 18
+    },
+    "19": {
+      "accommodation_id": 6,
+      "floor_number": 1,
+      "name": "Floor 1",
+      "floor_id": 19
     }
   },
   "room": {
@@ -2278,6 +2307,18 @@
       "room_number": "HT208",
       "has_ensuite": false,
       "room_id": 136
+    },
+    "137": {
+      "floor_id": 18,
+      "room_number": "1",
+      "has_ensuite": false,
+      "room_id": 137
+    },
+    "138": {
+      "floor_id": 19,
+      "room_number": "ROOM 11",
+      "has_ensuite": true,
+      "room_id": 138
     }
   },
   "facility": {
@@ -2484,6 +2525,18 @@
       "facility_type": "bathroom",
       "name": "Hawthorns Floor 2 Bathroom",
       "facility_id": 34
+    },
+    "35": {
+      "floor_id": 18,
+      "facility_type": "kitchen",
+      "name": "Shared Kitchen Oaks",
+      "facility_id": 35
+    },
+    "36": {
+      "floor_id": 19,
+      "facility_type": "bathroom",
+      "name": "Toilet",
+      "facility_id": 36
     }
   },
   "repair": {
@@ -2609,7 +2662,7 @@
       "location": "Room HT007 (Hawthorns)",
       "description": "Smoke alarm beeping",
       "priority": "high",
-      "status": "open",
+      "status": "resolved",
       "reported_on": "2026-10-07",
       "repair_id": 14
     },
@@ -3194,7 +3247,7 @@
       "location": "Room HW103 (Horwood Hall)",
       "description": "Water leaking from ceiling",
       "priority": "high",
-      "status": "open",
+      "status": "resolved",
       "reported_on": "2026-10-10",
       "repair_id": 79
     },
@@ -3239,7 +3292,7 @@
       "location": "Room HC106 (Holly Cross)",
       "description": "Light bulb out in corridor",
       "priority": "low",
-      "status": "in_progress",
+      "status": "resolved",
       "reported_on": "2026-12-08",
       "repair_id": 84
     },
@@ -3296,6 +3349,24 @@
       "status": "open",
       "reported_on": "2026-11-09",
       "repair_id": 90
+    },
+    "91": {
+      "resident_id": 1,
+      "location": "Kitchen",
+      "description": "water leak",
+      "priority": "high",
+      "status": "open",
+      "reported_on": "2026-12-10",
+      "repair_id": 91
+    },
+    "92": {
+      "resident_id": 1,
+      "location": "Room 1",
+      "description": "Heating not working",
+      "priority": "high",
+      "status": "open",
+      "reported_on": "2026-12-10",
+      "repair_id": 92
     }
   },
   "cleaning_duty": {
@@ -3453,6 +3524,9 @@
       "facility_id": 4,
       "resident_id": 1,
       "week_start": "2026-12-07",
+      "status": "verified",
+      "completed_at": "2026-12-10T12:18:15",
+      "verified_at": "2026-12-10T12:22:14",
       "cleaning_duty_id": 33
     },
     "34": {
@@ -3477,6 +3551,9 @@
       "facility_id": 5,
       "resident_id": 1,
       "week_start": "2026-12-07",
+      "status": "completed",
+      "completed_at": "2026-12-10T12:23:13",
+      "verified_at": null,
       "cleaning_duty_id": 37
     },
     "38": {
