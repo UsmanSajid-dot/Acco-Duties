@@ -1,4 +1,4 @@
-# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, drafting code structure); reviewed, edited and tested by Usman Sajid.
+# GenAI acknowledgement: developed with help from Anthropic's Claude (planning, review, assessing code structure); reviewed, edited and tested by Usman Sajid.
 from tracker.utils.exceptions import ValidationError
 from interfaces.cli.admin_rotas import rotas_menu
 from interfaces.cli.helpers import (
