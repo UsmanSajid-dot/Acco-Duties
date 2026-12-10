@@ -20,11 +20,11 @@ def run(services):
         choice = show_menu()
         if choice == "1":
             info("Tenant selected.")
-            # Add logic for Tenant
+            
             run_tenant(services)
         elif choice == "2":
             info("Admin selected.")
-            # Add logic for Admin
+            
             run_admin(services)
         elif choice == "0":
             info("Exiting...")

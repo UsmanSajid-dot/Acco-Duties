@@ -27,7 +27,7 @@ Acco-Duties is a Python application that helps students in university accommodat
 
     python main.py                   # command-line version
     python main.py --gui             # graphical version
-    python -m pytest                 # run the 19 tests
+    
 
 The data file data/accommodation.json is created on the first run.
 
