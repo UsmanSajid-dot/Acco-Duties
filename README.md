@@ -23,7 +23,7 @@ Acco-Duties is a Python application that helps students in university accommodat
     cd Acco-Duties
     python -m venv .venv
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
+    
 
     python main.py                   # command-line version
     python main.py --gui             # graphical version
@@ -46,7 +46,6 @@ data/sample_large.json has 5 halls, 220 residents, 136 rooms, 90 repairs and 6 r
     tracker/storage/         JsonStore (one JSON file) and Repository
     tracker/utils/           ValidationError, email validator, Queue,
                              linear search, insertion sort
-    tests/test_app.py        automated tests (pytest)
     data/sample_large.json   demo data (220 residents)
 
 Both interfaces call the same services, so the same rules and data handling are applied to both versions (CLI and GUI).

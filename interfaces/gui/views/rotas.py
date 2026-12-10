@@ -36,7 +36,7 @@ class RotasView(ttk.Frame):
         form = ttk.Frame(body, padding=(15, 0, 0, 0))
         form.pack(side="left", fill="y")
 
-        ttk.Label(form, text="Weeks (1-12)").grid(row=0, column=0, sticky="w", pady=4)
+        ttk.Label(form, text="Weeks (1-16)").grid(row=0, column=0, sticky="w", pady=4)
         self.weeks_entry = ttk.Entry(form, width=10)
         self.weeks_entry.insert(0, "4")
         self.weeks_entry.grid(row=0, column=1, pady=4)

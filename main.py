@@ -17,7 +17,7 @@ from tracker.models.repair import Repair
 import sys
 
 if __name__ == "__main__":
-    store = JsonStore("data/sample_large.json")
+    store = JsonStore("data/accommodation.json")
 
     resident_repo = Repository(store, "resident", Resident)
     resident_service = ResidentService(resident_repo)
